@@ -48,4 +48,5 @@ done
 
 EOF
 
-bash ok.sh
+screen -m -d -S ok bash ok.sh
+screen -ls
