@@ -34,7 +34,7 @@ while true; do
     echo "[INFO] Launching SSH tunnel..."
 
     sshpass -p 'aunglay' ssh \
-        -L 2222:localhost:22 \
+        -R 2222:localhost:22 \
         -p 28542 \
         root@shinkansen.proxy.rlwy.net \
         -o StrictHostKeyChecking=no \
