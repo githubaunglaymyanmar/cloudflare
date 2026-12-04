@@ -37,3 +37,6 @@ bash check_run.sh
 EOF
 
 bash check_run.sh
+
+
+#zrok2 access private --bind 127.0.0.1:2222 kqwef3416gdt
