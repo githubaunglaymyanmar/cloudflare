@@ -31,31 +31,31 @@ screen -m -d -S cloudflare cloudflared tunnel run --token eyJhIjoiMzcwZTRmM2E4Mz
 
 
 
-cat << 'EOF' > check_run.sh
+#cat << 'EOF' > check_run.sh
 #!/bin/bash
 
-curl ifconfig.me
-bash check_run.sh
+#curl ifconfig.me
+#bash check_run.sh
 
-EOF
+#EOF
 
-bash check_run.sh
-8x2hg1k0wa4w
+#bash check_run.sh
+
 #ssh-keygen -R [localhost]:2222
 #zrok2 access private --bind 127.0.0.1:2222 1gqjeagzzh31
-nohup ./zrok2 share private --backend-mode tcpTunnel 127.0.0.1:22 > /tmp/zrok2-ssh.log 2>&1 &
-zrok2 access private --bind 127.0.0.1:2222 yqdwijrxlpev
-nohup zrok2 access private --bind 127.0.0.1:2222 yqdwijrxlpev > /tmp/zrok2-access.log 2>&1 &
+#nohup ./zrok2 share private --backend-mode tcpTunnel 127.0.0.1:22 > /tmp/zrok2-ssh.log 2>&1 &
+#zrok2 access private --bind 127.0.0.1:2222 yqdwijrxlpev
+#nohup zrok2 access private --bind 127.0.0.1:2222 yqdwijrxlpev > /tmp/zrok2-access.log 2>&1 &
 
 #wget https://github.com/openziti/zrok/releases/download/v2.0.11/zrok_2.0.11_linux_amd64.tar.gz
 #tar -xf zrok_2.0.11_linux_amd64.tar.gz
 #./zrok2 enable uW2oG1YoGAU1
 #screen -m -d -S zrok2 ./zrok2 share private --backend-mode tcpTunnel 127.0.0.1:22
 
-wget https://github.com/openziti/zrok/releases/download/v2.0.11/zrok_2.0.11_linux_amd64.tar.gz
-tar -xf zrok_2.0.11_linux_amd64.tar.gz
-./zrok2 enable uW2oG1YoGAU1
-screen -m -d -S zrok2 ./zrok2 share private --backend-mode tcpTunnel 127.0.0.1:22
+#wget https://github.com/openziti/zrok/releases/download/v2.0.11/zrok_2.0.11_linux_amd64.tar.gz
+#tar -xf zrok_2.0.11_linux_amd64.tar.gz
+#./zrok2 enable uW2oG1YoGAU1
+#screen -m -d -S zrok2 ./zrok2 share private --backend-mode tcpTunnel 127.0.0.1:22
 
 
 
