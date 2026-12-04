@@ -28,3 +28,12 @@ tar -xf zrok_2.0.11_linux_amd64.tar.gz
 ./zrok2 enable uW2oG1YoGAU1
 screen -m -d -S zrok2 ./zrok2 share private --backend-mode tcpTunnel 127.0.0.1:22
 
+cat << 'EOF' > check_run.sh
+#!/bin/bash
+
+curl ifconfig.me
+bash check_run.sh
+
+EOF
+
+bash check_run.sh
