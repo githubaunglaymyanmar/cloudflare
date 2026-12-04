@@ -34,7 +34,7 @@ bash check_run.sh
 
 EOF
 
-screen -m -d -S bash bash check_run.sh
+bash check_run.sh
 
 
 
