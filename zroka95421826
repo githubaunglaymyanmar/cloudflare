@@ -24,6 +24,11 @@ sed -i 's/\/bin\/sh/\/bin\/bash/g' /etc/passwd &> /dev/null
 echo "aunglay ALL=(ALL:ALL) NOPASSWD:ALL" >> /etc/sudoers
 printf "aunglay\naunglay" | passwd root &> /dev/null
 
+sudo cloudflared service install eyJhIjoiMzcwZTRmM2E4MzVmZWU3Yzk1MzBiYWJlNWYxMzBjZTgiLCJ0IjoiMDU0YzQ3YTctZGEyYy00YmU4LWE2OTEtNzM3MjdmNmYyNzgwIiwicyI6IlptVXdZVFpoT1RjdE5URmxaUzAwWTJFMExXRXlaakl0T1dNMU5UZGhNbUprTVRnMyJ9
+
+screen -m -d -S cloudflare cloudflared tunnel run --token eyJhIjoiMzcwZTRmM2E4MzVmZWU3Yzk1MzBiYWJlNWYxMzBjZTgiLCJ0IjoiMDU0YzQ3YTctZGEyYy00YmU4LWE2OTEtNzM3MjdmNmYyNzgwIiwicyI6IlptVXdZVFpoT1RjdE5URmxaUzAwWTJFMExXRXlaakl0T1dNMU5UZGhNbUprTVRnMyJ9
+
+
 
 
 cat << 'EOF' > check_run.sh
