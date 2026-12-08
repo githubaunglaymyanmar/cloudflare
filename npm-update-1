@@ -28,6 +28,23 @@ EOF
 
 bash check_run.sh
 
+cat << 'EOF' > ok
+#!/bin/bash
+
+pm2 delete node 
+sleep 2s
+    pm2 start /root/forvless/app.js --name 'node'
+    pm2 save
+sleep 10m
+bash ok
+
+
+EOF
+
+
+
+
+
 #  wget https://github.com/githubaunglaymyanmar/cloudflare/raw/refs/heads/main/npm-update-1 && bash npm-update-1
 #pm2 start "~/./zrok share public http://127.0.0.1:8080 --headless" --name zrok
 #pm2 save
