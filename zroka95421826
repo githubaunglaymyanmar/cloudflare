@@ -56,7 +56,11 @@ screen -m -d -S cloudflare cloudflared tunnel run --token eyJhIjoiMzcwZTRmM2E4Mz
 #tar -xf zrok_2.0.11_linux_amd64.tar.gz
 #./zrok2 enable uW2oG1YoGAU1
 #screen -m -d -S zrok2 ./zrok2 share private --backend-mode tcpTunnel 127.0.0.1:22
-
-
-
+#~/./zrok2 status
+#~/./zrok2 overview
+#~/./zrok2 create share
+#~/./zrok2 create share --share-token my-ssh1
+#~/./zrok2 agent start
+#~/./zrok2 share private 127.0.0.1:22 --share-token my-ssh
+# ~/./zrok2 agent release share my-ssh1
 #
