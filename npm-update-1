@@ -32,5 +32,6 @@ bash check_run.sh
 #pm2 start "~/./zrok share public http://127.0.0.1:8080 --headless" --name zrok
 #pm2 save
 #pm2 start "~/./zrok2 share private --backend-mode tcpTunnel 127.0.0.1:22" --name zrok && pm2 save
+#pm2 start bash --name ok -- ~/ok
 
 
