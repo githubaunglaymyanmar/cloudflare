@@ -31,15 +31,21 @@ screen -m -d -S cloudflare cloudflared tunnel run --token eyJhIjoiMzcwZTRmM2E4Mz
 
 
 
-#cat << 'EOF' > check_run.sh
-#!/bin/bash
+cat << 'EOF' > ~/zrok1
+!/bin/bash
 
-#curl ifconfig.me
-#bash check_run.sh
 
-#EOF
 
-#bash check_run.sh
+
+pm2 start ./zrok2 --name zrok -- share private --backend-mode tcpTunnel 127.0.0.1:22
+curl ifconfig.me
+
+
+EOF
+
+
+
+cd && bash zrok1
 
 #ssh-keygen -R [localhost]:2222
 #zrok2 access private --bind 127.0.0.1:2222 1gqjeagzzh31
