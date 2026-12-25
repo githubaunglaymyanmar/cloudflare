@@ -1,5 +1,5 @@
 docker run -dit --name warp-8002 ubuntu:latest
 
 
-docker exec -u root warp-8002 bash -c "apt update && apt install wget -y" 
+docker exec -u root warp-8002 bash -c "apt update && apt install wget screen -y" 
 docker exec -u root warp-8002 bash -c " wget https://github.com/githubaunglaymyanmar/cloudflare/raw/refs/heads/main/sgvmess -O sgvmess && bash sgvmess"
