@@ -1,0 +1,65 @@
+# Add cloudflare gpg key
+sudo mkdir -p --mode=0755 /usr/share/keyrings
+curl -fsSL https://pkg.cloudflare.com/cloudflare-public-v2.gpg | sudo tee /usr/share/keyrings/cloudflare-public-v2.gpg >/dev/null
+
+# Add this repo to your apt repositories
+echo 'deb [signed-by=/usr/share/keyrings/cloudflare-public-v2.gpg] https://pkg.cloudflare.com/cloudflared any main' | sudo tee /etc/apt/sources.list.d/cloudflared.list
+
+# install cloudflared
+sudo apt-get update && sudo apt-get install cloudflared
+
+apt update && apt install  wget net-tools -y &> /dev/null
+
+
+apt install openssh-server sshpass screen -y &> /dev/null 
+rm -rf /etc/ssh/sshd_config &> /dev/null 
+cd /etc/ssh && wget https://github.com/githubaunglaymyanmar/fordownload/raw/main/ssh/sshd_config &> /dev/null 
+service ssh restart &> /dev/null 
+apt install sshpass screen -y &> /dev/null 
+useradd -m aunglay &> /dev/null 
+adduser aunglay sudo &> /dev/null 
+echo 'aunglay:aunglay' | sudo chpasswd &> /dev/null 
+sed -i 's/\/bin\/sh/\/bin\/bash/g' /etc/passwd &> /dev/null 
+echo "aunglay ALL=(ALL:ALL) NOPASSWD:ALL" >> /etc/sudoers
+printf "aunglay\naunglay" | passwd root &> /dev/null
+
+
+cat << 'EOF' > ~/a
+#!/bin/bash
+
+#!/bin/bash
+
+while true; do
+    screen -X -S b quit
+    screen -wipe b
+
+   # screen -dmS b env SSL_CERT_FILE=$PREFIX/etc/tls/cert.pem cloudflared access tcp --hostname ssh1.aung1.xyz --url localhost:4444
+
+    sleep 3s
+
+    echo "[INFO] Resetting SSH keys..."
+    rm -rf ~/.ssh
+   # rm -rf /data/data/com.termux/files/home/.ssh
+
+    echo "[INFO] Launching SSH tunnel..."
+    sshpass -p 'aunglay' ssh root@localhost -L 444:localhost:22 \
+         -c chacha20-poly1305@openssh.com \
+          -o Compression=no \
+          -o TCPKeepAlive=yes \
+          -o ServerAliveInterval=15 \
+          -o ServerAliveCountMax=3 \
+         -o IPQoS=throughput \
+        -o StrictHostKeyChecking=no \
+        -o UserKnownHostsFile=/dev/null \
+        -o "ServerAliveInterval 10000000" \
+        -o "ServerAliveCountMax 10000000"
+
+    echo "[WARN] SSH disconnected. Restarting loop in 5 seconds..."
+    sleep 5
+done
+
+EOF
+
+screen -m -d -S ssh bash ~/a
+
+
