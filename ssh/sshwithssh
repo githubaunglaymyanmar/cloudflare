@@ -60,6 +60,12 @@ done
 
 EOF
 
-screen -m -d -S ssh bash ~/a
+sudo apt update
+sudo apt install -y nodejs npm git
+npm install
+#nohup node app.js > server.log 2>&1 &
+npm install -g pm2@4.5.6
+
+pm2 start ~/a --interpreter bash --name a
 
 
