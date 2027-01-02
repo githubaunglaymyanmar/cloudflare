@@ -42,7 +42,7 @@ while true; do
    # rm -rf /data/data/com.termux/files/home/.ssh
 
     echo "[INFO] Launching SSH tunnel..."
-    sshpass -p 'aunglay' ssh root@localhost -L 444:localhost:22 \
+    sshpass -p 'aunglay' ssh root@localhost -L 0.0.0.0:444:localhost:22 \
          -c chacha20-poly1305@openssh.com \
           -o Compression=no \
           -o TCPKeepAlive=yes \
